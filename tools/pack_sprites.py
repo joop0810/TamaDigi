@@ -16,6 +16,11 @@ SOURCE ART
      6 sleep     7 refuse    8 sad       9 lose 1   10 eat 2   11 lose 2
     12 attack   (a 9-column sheet stops after "sad"; missing ones fall back)
 
+  The Adventure version's Digimon are not on that device. Theirs are the
+  Digimon Pendulum COLOR dot sprites (as shown on humulos.com), committed in
+  tools/sprites_penc/<Name>.png: two frames each, idle 1 and idle 2, which
+  actions() stretches into the full set by moving and mirroring them.
+
   Your own art wins: drop a sheet or a single frame into
   tools/sprites_src/extra/<name>.png (lower case display name, e.g.
   poyomon.png) -- any integer scale of a 16x16 dot grid.
@@ -48,6 +53,7 @@ import digimon_data as D
 
 SRC = os.path.join(HERE, 'sprites_src', 'dmc')
 EXTRA = os.path.join(HERE, 'sprites_src', 'extra')
+PENC = os.path.join(HERE, 'sprites_penc')        # committed: Pendulum COLOR sheets
 OUT = os.path.join(HERE, 'sdcard', 'mons')
 RAW = 'https://raw.githubusercontent.com/furudbat/wayland-vpets/main/'
 UP = 2
@@ -88,6 +94,10 @@ def source_for(num, cols):
     if os.path.exists(extra):
         im = Image.open(extra)
         return extra, max(1, round(im.width / im.height))
+    penc = os.path.join(PENC, stem + '.png')
+    if os.path.exists(penc):
+        im = Image.open(penc)
+        return penc, max(1, round(im.width / im.height))
     dst = os.path.join(SRC, stem + '.png')
     if not curl(RAW + 'assets/dmc/' + stem.replace(' ', '%20') + '.png', dst):
         return None, 0
@@ -204,8 +214,31 @@ def mirror(frame):
     return [list(reversed(r)) for r in frame]
 
 
+def two_frame_set(fr):
+    """A Pendulum COLOR sheet has only its two idle frames. Rather than let
+    every action fall back to idle 1 (a Digimon that eats and cheers without
+    moving reads as frozen), derive the V-Pet frames from them: a hop for
+    happy, a bob for eating, a look away for refusing, a slump for sad."""
+    idle1, idle2 = fr
+    out = [None] * (F_ATTACK + 1)
+    out[F_IDLE1], out[F_IDLE2] = idle1, idle2
+    out[F_ANGRY] = idle2
+    out[F_DOWN] = shift(idle1, 0, 2 * UP)
+    out[F_HAPPY] = shift(idle2, 0, -2 * UP)
+    out[F_EAT1] = idle1
+    out[F_EAT2] = shift(idle1, 0, UP)
+    out[F_SLEEP] = shift(idle1, 0, 2 * UP)
+    out[F_REFUSE] = mirror(idle1)
+    out[F_SAD] = shift(idle2, 0, UP)
+    out[F_LOSE1] = shift(idle2, 0, UP)
+    out[F_ATTACK] = idle2
+    return out
+
+
 def actions(fr):
     """The TPK2 action set, from the V-Pet frames. Sprites face LEFT."""
+    if len(fr) == 2:
+        fr = two_frame_set(fr)
     get = lambda i, fb=F_IDLE1: fr[i] if i < len(fr) and fr[i] is not None else fr[fb]
     idle1, idle2 = get(F_IDLE1), get(F_IDLE2)
     happy, eat1, eat2 = get(F_HAPPY), get(F_EAT1), get(F_EAT2, F_EAT1)

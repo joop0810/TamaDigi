@@ -113,13 +113,30 @@ static const Trainer TRAINERS_VER5[TRAINER_COUNT] = {
   { "GAIOUMON",     "CHAMPION",      T_FIRE,     4, { {82,56},{85,62},{86,64},{87,66} } },
 };
 
-#define GYM_REGIONS 5
+static const Trainer TRAINERS_ADVENTURE[TRAINER_COUNT] = {
+  { "NYAROMON",     "FILE ISLAND",   T_NEUTRAL,  2, { {89,4},{89,5} } },
+  { "SALAMON",      "GEKO CASTLE",   T_LIGHT,    2, { {91,8},{90,9} } },
+  { "GOMAMON",      "DIGI SEA",      T_WATER,    3, { {90,12},{91,13},{91,14} } },
+  { "IKKAKUMON",    "SERVER CONT",   T_WATER,    3, { {90,22},{92,26},{93,28} } },
+  { "TOGEMON",      "HIGHTON VIEW",  T_PLANT,    3, { {91,25},{93,29},{94,31} } },
+  { "WIZARDMON",    "DARK OCEAN",    T_DARK,     3, { {90,28},{94,32},{95,34} } },
+  { "GATOMON",      "MYOTIS CASTLE", T_LIGHT,    3, { {91,31},{95,35},{92,37} } },
+  { "IKKAKUMON",    "GENNAI HOUSE",  T_WATER,    3, { {90,34},{92,38},{93,40} } },
+  { "ZUDOMON",      "ELITE",         T_WATER,    3, { {92,44},{97,49},{98,51} } },
+  { "LILLYMON",     "ELITE",         T_PLANT,    3, { {93,46},{98,51},{99,53} } },
+  { "SHOGUNGEKOMON", "ELITE",         T_WATER,    3, { {94,48},{99,53},{100,55} } },
+  { "ANGEWOMON",    "ELITE",         T_LIGHT,    3, { {95,50},{100,55},{97,57} } },
+  { "ROSEMON",      "CHAMPION",      T_PLANT,    4, { {97,56},{101,62},{102,64},{103,66} } },
+};
+
+#define GYM_REGIONS 6
 static const TrainerSet TRAINER_SETS[GYM_REGIONS] = {
   { TRAINERS_VER1, "VER.1" },
   { TRAINERS_VER2, "VER.2" },
   { TRAINERS_VER3, "VER.3" },
   { TRAINERS_VER4, "VER.4" },
   { TRAINERS_VER5, "VER.5" },
+  { TRAINERS_ADVENTURE, "ADVENTURE" },
 };
 
 // Hard mode reruns the same ladder with perfect IVs and a smarter AI.

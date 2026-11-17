@@ -33,6 +33,7 @@ not affiliated with or endorsed by Bandai or Toei.
 | Resource | Source | Use |
 |---|---|---|
 | Digimon sprites (Ver.1–5, from *Digimon Color*) | [furudbat/wayland-vpets](https://github.com/furudbat/wayland-vpets) (`assets/dmc/`) | Downloaded by `tools/pack_sprites.py`, cut into frames, animated and packed into `web/sprites-*.pak`. The repository's code is MIT; the sprites are © Bandai/Digimon. |
+| Digimon sprites (Adventure, from *Digimon Pendulum Color*) | [humulos.com](https://humulos.com/digimon/penc) (Pendulum Color guide) | The two idle frames of 16 Digimon, read off that page and committed as `tools/sprites_penc/*.png`; `tools/pack_sprites.py` derives the other actions from them. The sprites are © Bandai/Digimon; the site claims only its own design and scripts. |
 | Digivolution trees (Ver.1–5) | [furudbat/wayland-vpets](https://github.com/furudbat/wayland-vpets) (Digimon Color data) | The shape of the trees in `tools/digimon_data.py`. The branch *conditions*, stats and attack data are this project's own design. |
 
 > **If you publish this repository:** the packaged sprite files are Bandai's

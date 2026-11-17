@@ -33,12 +33,13 @@ int main(){
   ck(pet.awaitingStarter(), "a brand new save asks for a starter");
 
   // --- each version's single Baby I, pinned
-  const int16_t want[5] = { 1, 18, 35, 54, 71 };
-  for (uint8_t r = 0; r < 5; r++) {
+  const int16_t want[] = { 1, 18, 35, 54, 71, 88 };
+  static_assert(sizeof(want) / sizeof(want[0]) == REGION_COUNT - 1, "one Baby I per version");
+  for (uint8_t r = 0; r < REGION_COUNT - 1; r++) {
     char m[64]; snprintf(m,sizeof(m),"%s hatches its Baby I", REGIONS[r].name);
     ck(REGIONS[r].starterCount == 1 && REGIONS[r].starters[0] == want[r] && regionHatchable(r), m);
   }
-  ck(REGIONS[REGION_ALL].starterCount == 5, "the mixed pool holds all five Baby Is");
+  ck(REGIONS[REGION_ALL].starterCount == REGION_COUNT - 1, "the mixed pool holds every version's Baby I");
 
   // --- drive the real flow through onTap: VER.2, and its egg is there at once
   onTap(233, regionRowY(1));                  // VER.2

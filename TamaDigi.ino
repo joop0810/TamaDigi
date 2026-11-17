@@ -40,7 +40,7 @@
 
 // Version del firmware. Subir este numero en cada release (y manifest.json para
 // el instalador web). Se muestra en la pantalla de ajustes y por serie al arrancar.
-#define FW_VERSION "1.1.0"
+#define FW_VERSION "1.2.0"
 
 Arduino_DataBus *bus = new Arduino_ESP32QSPI(
   LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);
@@ -6506,8 +6506,8 @@ void renderGyms() {
   gfx->fillCircle(CX, CY, 231, UI_BG_DAY);
   // The ladder's own version in the title, since a vertical swipe moves between
   // three of them and "GYMS" alone would not say which you are looking at.
-  char title[28];
-  snprintf(title, sizeof(title), "%s %s", TRAINER_SETS[gymRegion % GYM_REGIONS].region,
+  char title[40];   // bytes, not columns: a Chinese title is three bytes a character
+  snprintf(title, sizeof(title), "%s %s", L(TRAINER_SETS[gymRegion % GYM_REGIONS].region),
            T(S_GYMS));
   gfx->setTextColor(UI_INK);
   gfx->setTextSize(2);
@@ -6744,9 +6744,6 @@ static void renderRegionPick(uint8_t mode) {
     gfx->drawRoundRect(RPICK_X, y, RPICK_W, RPICK_H, 12, open ? UI_INK : UI_TRACK);
     const char *nm = L(forGyms ? TRAINER_SETS[i].region : REGIONS[i].name);
     gfx->setTextColor(open ? UI_INK : UI_TRACK);
-    gfx->setTextSize(3);
-    gfx->setCursor(RPICK_X + 18, y + 12);
-    gfx->print(nm);
     // At first boot there is no subtitle: naming the starter here would give
     // away the next screen, and the counts the other two modes show would all
     // read zero on a new save anyway.
@@ -6760,6 +6757,15 @@ static void renderRegionPick(uint8_t mode) {
       snprintf(sub, sizeof(sub), "%u/%u",
                pet.registeredCountIn(REGIONS[i].lo, REGIONS[i].hi),
                (unsigned)(REGIONS[i].hi - REGIONS[i].lo + 1));
+    // The name is drawn at size 3 when it fits beside the subtitle and at 2
+    // when it does not: "ADVENTURE" ran straight into "BADGES 0/8" on the boss
+    // chooser, while the "VER.n" names never came close.
+    int subW = sub[0] ? (int)tcols(sub) * 12 + 12 : 0;
+    bool big = (int)tcols(nm) * 18 <= RPICK_W - 36 - subW;
+    gfx->setTextColor(open ? UI_INK : UI_TRACK);
+    gfx->setTextSize(big ? 3 : 2);
+    gfx->setCursor(RPICK_X + 18, y + (big ? 12 : 22));
+    gfx->print(nm);
     if (sub[0]) {
       gfx->setTextColor(UI_INK_SOFT);
       gfx->setTextSize(2);

@@ -172,6 +172,7 @@ static void writePPM(const char *path) {
   printf("wrote %s\n", path);
 }
 
+extern uint8_t rpickPage;
 static int shotLangArg = -1;
 extern uint32_t gTextBroken;
 static int shotMode(const char *screen, const char *out, int lvl, int iv, int dex) {
@@ -179,7 +180,7 @@ static int shotMode(const char *screen, const char *out, int lvl, int iv, int de
   if (shotLangArg >= 0 && shotLangArg < LANG_COUNT) gLang = (Lang)shotLangArg;
   for (int i = 0; i < 4; i++) loop();          // let the sketch settle
   bool firstBoot = !strcmp(screen, "starter") || !strcmp(screen, "starterj") ||
-                   !strcmp(screen, "region");
+                   !strcmp(screen, "region") || !strcmp(screen, "region2");
   if (pet.awaitingStarter() && !firstBoot) pet.chooseStarter(4);
   if (!strcmp(screen, "egg")) {
     // a few Digimon registered, so the lottery is past the starter case and the
@@ -223,6 +224,13 @@ static int shotMode(const char *screen, const char *out, int lvl, int iv, int de
     galleryRegion = 1;
     for (int d = 1; d <= 200; d++) pet.dbgHatchAs(d, false);
   }
+  else if (!strcmp(screen, "galleryadv")) {   // the newest version: the last real one
+    galleryOpen = true;
+    galleryDirty = true;
+    galleryRegion = REGION_COUNT - 2;
+    for (int d = 1; d <= 200; d++) pet.dbgHatchAs(d, false);
+  }
+  else if (!strcmp(screen, "region2")) rpickPage = 1;
   else if (!strcmp(screen, "clock"))   clockOpen = true;
   else if (!strcmp(screen, "menu"))    menuOpen = true;
   else if (!strcmp(screen, "train"))   trainOpen = true;
@@ -248,6 +256,12 @@ static int shotMode(const char *screen, const char *out, int lvl, int iv, int de
   }
   else if (!strcmp(screen, "gymsj")) { gymOpen = true; gymRegion = 1; }
   else if (!strcmp(screen, "gymsh")) { gymOpen = true; gymRegion = 2; }
+  else if (!strcmp(screen, "gymsadv")) { gymOpen = true; gymRegion = GYM_REGIONS - 1; }
+  else if (!strcmp(screen, "gympick2")) { gymOpen = true; gymPick = true; rpickPage = 1; }
+  else if (!strcmp(screen, "dexpick2")) {
+    for (int d = 1; d <= 200; d++) pet.dbgHatchAs(d, false);
+    galleryOpen = true; galleryPick = true; rpickPage = 1;
+  }
   else if (!strcmp(screen, "lan")) { lanOpen = true; lan.state = LINK_OFF; }
   else if (!strcmp(screen, "lanpick")) {
     static const int f[]={10,20,12,7,21,5};

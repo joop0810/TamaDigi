@@ -40,6 +40,10 @@ DIGIMON = {
     'TUSKMON': '长牙兽', 'FLYMON': '飞虫兽', 'DELTAMON': '三头兽', 'RAREMON': '腐烂兽',
     'METALTYRANNOMON': '机械恐龙兽', 'NANOMON': '纳米兽', 'EXTYRANNOMON': '超级恐龙兽',
     'MACHINEDRAMON': '机械邪龙兽', 'RAIDENMON': '雷电兽', 'GAIOUMON': '凯王兽',
+    'YUKIMIBOTAMON': '雪毛兽', 'NYAROMON': '喵喵兽', 'SALAMON': '小狗兽', 'GOMAMON': '哥玛兽',
+    'GATOMON': '迪路兽', 'IKKAKUMON': '海狮兽', 'TOGEMON': '仙人掌兽', 'WIZARDMON': '巫师兽',
+    'GEKOMON': '青蛙兽', 'ANGEWOMON': '天女兽', 'ZUDOMON': '祖顿兽', 'LILLYMON': '花仙兽',
+    'SHOGUNGEKOMON': '蛙王兽', 'MAGNADRAMON': '圣龙兽', 'VIKEMON': '维京兽', 'ROSEMON': '玫瑰兽',
 }
 
 # Attacks, by their internal name (MOVES[i][0] in digimon_data.py).
@@ -82,6 +86,13 @@ MOVES = {
     'NANO TWIST': '纳米旋风', 'PLUG BOMB': '插头炸弹', 'DINO KICK': '恐龙踢', 'PYRO BLASTER': '火焰喷射',
     'GIGA CANNON': '千兆炮', 'INFINITY CAN': '无限加农炮', 'THUNDR LANCE': '雷电长枪', 'RAIDEN STORM': '雷电风暴',
     'TWIN BLADE': '双刃', 'METEOR SLASH': '流星斩', 'STRUGGLE': '挣扎',
+    'PUPPY HOWL': '小狗嚎叫', 'MARCH FISHES': '鱼群进行曲', 'LTNG PAW': '猫猫拳', 'CATS EYE': '猫眼催眠',
+    'HARPOON TORP': '鱼叉鱼雷', 'NEEDLE SPRAY': '千针刺', 'LTNG JAB': '闪电刺拳', 'THUNDR CLOUD': '雷云',
+    'MAGICAL GAME': '魔法游戏', 'SYMPHONY CR': '交响破坏', 'HEAVEN CHARM': '天堂魅力',
+    'CELEST ARROW': '神圣之箭', 'HAMMER BOOM': '回旋锤', 'VULCAN HAMR': '火神之锤', 'FLOWER WRTH': '花环',
+    'FLOWER CANON': '花之炮', 'TOAD SONG': '蛙之歌', 'MUSICAL FIST': '音乐之拳', 'FIRE TORNADO': '火焰龙卷',
+    'HOLY FLAME': '神圣火焰', 'ARCTIC BLIZZ': '北极暴风雪', 'MJOLLNIR': '雷神之锤', 'THORN WHIP': '荆棘鞭',
+    'FORBIDN TEMP': '禁断的诱惑',
 }
 
 ITEMS = {
@@ -111,6 +122,9 @@ AREAS = {
     'TOY BOX': '玩具箱', 'EGG TEMPLE': '蛋之神殿', 'SEWER': '下水道', 'JUNK YARD': '废物场',
     'DINO GORGE': '恐龙峡谷', 'SWAMP OF FLIES': '苍蝇沼泽', 'DEVIL PEAK': '恶魔峰',
     'TRIPLE CAVE': '三重洞窟', 'METAL CITY': '金属城', 'MACHINE CORE': '机械核心',
+    'FILE ISLAND': '文件岛', 'GEKO CASTLE': '青蛙城', 'DIGI SEA': '数码海', 'SERVER CONT': '服务器大陆',
+    'HIGHTON VIEW': '高地瞭望台', 'DARK OCEAN': '黑暗之海', 'MYOTIS CASTLE': '吸血魔城',
+    'GENNAI HOUSE': '源治之家',
 }
 
 AVATARS = {
@@ -118,8 +132,9 @@ AVATARS = {
     'GOLD': '金色', 'TEAL': '青色', 'ROSE': '玫瑰', 'NIGHT': '夜色',
 }
 
-# Region labels: the versions stay "VER.1".."VER.5", the catch-all is translated.
-MISC = {'ALL': '全部'}
+# Region labels: the versions stay "VER.1".."VER.5"; the catch-all and the
+# Adventure version are translated.
+MISC = {'ALL': '全部', 'ADVENTURE': '冒险'}
 
 # English display string -> Chinese, for L(). Moves are not in here: they have
 # their own per-language table (move_names.h).

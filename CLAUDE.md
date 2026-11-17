@@ -11,8 +11,8 @@ non-commercial fan project: the code is MIT, the sprites are Bandai's.
 |---|---|
 | `TamaDigi.ino` | Main sketch: UI, screens, touch, serial console, `FW_VERSION` |
 | `pet.cpp/.h` | Game state: care stats, tick, **digivolution** (`digiTarget()`), eggs, save/load |
-| `dex.h` | GENERATED: the 87 Digimon (Ver.1–5), stages, attributes, elements, `EVO_TBL` branches, versions |
-| `moves.h` / `move_names.h` | GENERATED: 151 attacks and the per-Digimon learnsets |
+| `dex.h` | GENERATED: the 103 Digimon (Ver.1–5 + Adventure), stages, attributes, elements, `EVO_TBL` branches, versions |
+| `moves.h` / `move_names.h` | GENERATED: 174 attacks and the per-Digimon learnsets |
 | `trainers.h` / `badges.h` | GENERATED: the boss ladders and their (procedurally drawn) badges |
 | `avatars.h` / `music.h` / `backs.h` | GENERATED, all original art/music (see `tools/gen_avatars.py`, `gen_music.py`, `draw_backs.py`) |
 | `types.h` | Element chart + attribute triangle helpers (`battleEffPct`) |
@@ -43,6 +43,16 @@ rule whose conditions hold AND whose target `speciesShowable()` wins. The stage
 clock (`STAGE_ENTRY`) decides WHEN; the rules decide INTO WHAT. Care mistakes and
 wins reset at every digivolution. `wins` lives in the pet checkpoint's former
 padding byte, so the record layout did not change.
+
+**The Adventure version is the one tree written by hand.** Its partners were on
+no 1997 V-Pet, so their sprites are Digimon Pendulum COLOR ones, committed in
+`tools/sprites_penc/` (the only sprites that ARE committed loose, because there
+is no sheet to re-download them from). Each has two frames; `two_frame_set()` in
+`pack_sprites.py` derives the rest, and `sprite_test` fails if one of them stops
+moving. Its attacks sit ABOVE Struggle in `MOVES`: Struggle is the one attack no
+save stores, so that is the only insertion point that leaves every stored index
+alone. `adventure_test` pins the line Salamon -> Gatomon -> Angewomon ->
+Magnadramon.
 
 A Digimon with no sprite (`noart.h`) never hatches, is never a branch target and
 never appears in the wild. Ver.3 has no Baby I art, so `regionHatchable()` keeps
@@ -340,8 +350,9 @@ they surfaced over months rather than at once:
 `PartyMon::moves[]` store that index RAW in NVS. Inserting a move into its type
 section shifts every later move by one and silently rewrites the moveset of
 every creature already saved -- the live pet and every banked member, on every
-player's device. **New moves go at the END**, after STRUGGLE, under the
-`APPEND-ONLY BELOW HERE` marker. Same family as the box getting its own NVS key
+player's device. **New moves go at the END, directly above STRUGGLE** -- in this
+project `gen_moves.py` asserts STRUGGLE stays last, and it is the one attack no
+save stores, so moving it is the only shift that rewrites nothing. Same family as the box getting its own NVS key
 and badges being stored additively: never reinterpret bytes that already exist.
 
 **The same trap wearing a table instead of a width:** a helper that keeps its

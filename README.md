@@ -1,6 +1,6 @@
 # TamaDigi
 
-![Firmware](https://img.shields.io/badge/firmware-v1.1.0-8A2BE2) ![Board](https://img.shields.io/badge/board-ESP32--S3%20round%20AMOLED-E7352C) ![Code](https://img.shields.io/badge/code-MIT-blue)
+![Firmware](https://img.shields.io/badge/firmware-v1.2.0-8A2BE2) ![Board](https://img.shields.io/badge/board-ESP32--S3%20round%20AMOLED-E7352C) ![Code](https://img.shields.io/badge/code-MIT-blue)
 
 Ein **Digimon-V-Pet** für das **Waveshare ESP32-S3-Touch-AMOLED-1.75**: rundes 466×466-AMOLED, Touch, Akku, Lautsprecher.
 Du ziehst ein Digimon aus dem **Digi-Ei** groß. Wie gut du es pflegst und trainierst und wie viele Kämpfe es gewinnt, entscheidet, **zu welchem Digimon es digitiert**.
@@ -40,7 +40,7 @@ Alle Bilder stammen direkt aus dem Emulator (`bash tools/make_screens.sh`) und z
 | Wachstum | Entwicklung nach Level, alle Werte ≥ 40 | **Digitation** nach Alter; die *Pflege* wählt den Zweig |
 | Stufen | Basis → Phase 1 → Phase 2 | **Digi-Ei → Baby I → Baby II → Rookie → Champion → Ultra → Mega** |
 | Typen | 18 Pokémon-Typen | **9 Elemente** + **Attribut-Dreieck** Impfstoff > Virus > Daten > Impfstoff |
-| Regionen | Kanto, Johto … | **V-Pet-Versionen**: Ver.1 bis Ver.5 |
+| Regionen | Kanto, Johto … | **V-Pet-Versionen**: Ver.1 bis Ver.5, dazu **Adventure** |
 | Fangen | Pokébälle | **Scan-Chips** (Scan, Super, Hyper, Meister) |
 | Heilen/Training | Tränke, Protein … | **Heil-Disks** (S/M/L), Allheil-Disk, Angriffs-/Verteidigungs-/Tempo-Chip |
 | Futter | Beeren, Süßigkeit | **Fleisch, Fisch, Pilz** (jedes Digimon hat ein Lieblingsessen), **Protein** |
@@ -85,9 +85,22 @@ Greymon, Devimon und Airdramon werden mit 5 Siegen zu **MetalGreymon**, Tyrannom
 | **Ver.3** | Poyomon | 19 | HiAndromon, Gokumon, BanchoLeomon, **Millenniumon** |
 | **Ver.4** | Yuramon | 17 | Darkdramon, BloomLordmon, Gankoomon |
 | **Ver.5** | Zurumon | 17 | Machinedramon, Raidenmon, Gaioumon |
-| **ALL** | eins der fünf | gemischt | |
+| **Adventure** | YukimiBotamon | 16 | **Magnadramon**, Vikemon, Rosemon |
+| **ALL** | eins der sechs | gemischt | |
 
-Zusammen sind das **87 Digimon**, jedes mit eigener farbiger Grafik. Die Bäume folgen den V-Pets bzw. *Digimon Color*. Die Bedingungen der Zweige sind an das Stundentempo dieses Spiels angepasst. Alles steht in einer Datei: [`tools/digimon_data.py`](tools/digimon_data.py).
+Zusammen sind das **103 Digimon**, jedes mit eigener farbiger Grafik. Die Bäume von Ver.1–5 folgen den V-Pets bzw. *Digimon Color*. Die Bedingungen der Zweige sind an das Stundentempo dieses Spiels angepasst. Alles steht in einer Datei: [`tools/digimon_data.py`](tools/digimon_data.py).
+
+**Adventure** bringt die Partner aus dem Anime, die auf keinem V-Pet von 1997 waren. Ihre Grafiken stammen vom *Digimon Pendulum Color* und haben nur zwei Bilder; Fressen, Jubeln und Co. werden daraus abgeleitet. Nyaromon wird bei 0–2 Pflegefehlern zu **Salamon**, sonst zu **Gomamon**:
+
+| | Training ≥ 40 | Training < 40 |
+|---|---|---|
+| **Salamon, 0–2 Pflegefehler** | **Gatomon** | Wizardmon |
+| **Salamon, 3–5 Pflegefehler** | Togemon | Ikkakumon |
+| **Gomamon, 0–2 Pflegefehler** | Ikkakumon | Togemon |
+| **Gomamon, 3–5 Pflegefehler** | Wizardmon | Gekomon |
+| **mehr** | Gekomon | Gekomon |
+
+Gatomon und Wizardmon werden zu **Angewomon** und weiter zu **Magnadramon**, Ikkakumon über **Zudomon** zu **Vikemon**, Togemon über **Lillymon** zu **Rosemon**. Gekomon wird zu ShogunGekomon und bleibt es.
 
 **Ver.3-Sonderweg:** Sukamon wird mit 10 Siegen zu **Chimairamon**, sonst mit 5 zu Etemon. Chimairamon wird mit 20 Siegen zu **Millenniumon**, mit 15 zu BanchoLeomon.
 
@@ -112,7 +125,7 @@ Zusammen sind das **87 Digimon**, jedes mit eigener farbiger Grafik. Die Bäume 
 
 1. **https://joop0810.github.io/TamaDigi/web/** in **Chrome oder Edge** öffnen (Firefox und Safari können kein Web Serial).
 2. Board per USB-C anstecken, **Install firmware** klicken und den Port wählen.
-3. Weiter unten die **Versions-Packs** (Sprites) auf die SD-Karte senden: Ver.1–Ver.5, einzeln oder alle.
+3. Weiter unten die **Versions-Packs** (Sprites) auf die SD-Karte senden: Ver.1–Ver.5 und Adventure, einzeln oder alle.
 4. Fertig. Sprache am Gerät: Namen antippen → SETTINGS → Sprachzeile antippen (bis „DE“).
 
 **Eigener Fork:** Repo forken, in `web/editions.json`, `web/index.html` und `web/installer.js` `joop0810` durch deinen GitHub-Namen ersetzen, unter **Settings → Pages → Source** „GitHub Actions“ wählen und auf `main` pushen. Der Workflow kompiliert die Firmware in der Cloud und veröffentlicht deinen eigenen Installer.

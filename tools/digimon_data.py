@@ -103,6 +103,9 @@ PROFILES = {
 #
 # Display names are the English ones, which is also what the German dub uses.
 V1, V2, V3, V4, V5 = 'VER.1', 'VER.2', 'VER.3', 'VER.4', 'VER.5'
+# The Adventure partners, which no 1997 V-Pet had. Their sprites are the
+# Digimon Pendulum COLOR ones (tools/sprites_penc/, two frames each).
+V6 = 'ADVENTURE'
 
 ROSTER = [
     # ---------------- Ver.1 --------------------------------------------------
@@ -197,10 +200,27 @@ ROSTER = [
     (85, V5, 'Mugendramon',           'MACHINEDRAMON', 5, 'VIRUS',   'electric', 'tank', ['GIGA CANNON', 'INFINITY CAN']),
     (86, V5, 'Raidenmon',             'RAIDENMON',     5, 'VIRUS',   'electric', 'fast', ['THUNDR LANCE', 'RAIDEN STORM']),
     (87, V5, 'Gaioumon',              'GAIOUMON',      5, 'VIRUS',   'fire',     'phys', ['TWIN BLADE', 'METEOR SLASH']),
+    # ---------------- Adventure ----------------------------------------------
+    (88,  V6, 'Yukimi Botamon',       'YUKIMIBOTAMON', 0, 'FREE',    'neutral',  'bal',  []),
+    (89,  V6, 'Nyaromon',             'NYAROMON',      1, 'FREE',    'neutral',  'bal',  []),
+    (90,  V6, 'Plotmon',              'SALAMON',       2, 'VACCINE', 'light',    'spec', ['PUPPY HOWL']),
+    (91,  V6, 'Gomamon',              'GOMAMON',       2, 'VACCINE', 'water',    'phys', ['MARCH FISHES']),
+    (92,  V6, 'Tailmon',              'GATOMON',       3, 'VACCINE', 'light',    'fast', ['LTNG PAW', 'CATS EYE']),
+    (93,  V6, 'Ikkakumon',            'IKKAKUMON',     3, 'VACCINE', 'water',    'tank', ['ICE BLAST', 'HARPOON TORP']),
+    (94,  V6, 'Togemon',              'TOGEMON',       3, 'DATA',    'plant',    'phys', ['NEEDLE SPRAY', 'LTNG JAB']),
+    (95,  V6, 'Wizarmon',             'WIZARDMON',     3, 'DATA',    'dark',     'spec', ['THUNDR CLOUD', 'MAGICAL GAME']),
+    (96,  V6, 'Gekomon',              'GEKOMON',       3, 'VIRUS',   'water',    'weak', ['SYMPHONY CR']),
+    (97,  V6, 'Angewomon',            'ANGEWOMON',     4, 'VACCINE', 'light',    'spec', ['HEAVEN CHARM', 'CELEST ARROW']),
+    (98,  V6, 'Zudomon',              'ZUDOMON',       4, 'VACCINE', 'water',    'phys', ['HAMMER BOOM', 'VULCAN HAMR']),
+    (99,  V6, 'Lilimon',              'LILLYMON',      4, 'DATA',    'plant',    'spec', ['FLOWER WRTH', 'FLOWER CANON']),
+    (100, V6, 'Tonosama Gekomon',     'SHOGUNGEKOMON', 4, 'VIRUS',   'water',    'tank', ['TOAD SONG', 'MUSICAL FIST']),
+    (101, V6, 'Holydramon',           'MAGNADRAMON',   5, 'VACCINE', 'light',    'spec', ['FIRE TORNADO', 'HOLY FLAME']),
+    (102, V6, 'Vikemon',              'VIKEMON',       5, 'VACCINE', 'water',    'phys', ['ARCTIC BLIZZ', 'MJOLLNIR']),
+    (103, V6, 'Rosemon',              'ROSEMON',       5, 'DATA',    'plant',    'spec', ['THORN WHIP', 'FORBIDN TEMP']),
 ]
 
 # Element overrides for the background biome (frosty ones live in the snow).
-BIOME_OVERRIDE = {23: 5, 25: 5, 33: 5, 63: 5}
+BIOME_OVERRIDE = {23: 5, 25: 5, 33: 5, 63: 5, 93: 5, 102: 5}
 
 # Versions: name, the dex block it owns, and its Baby I (what the egg hatches).
 VERSIONS = [
@@ -209,6 +229,7 @@ VERSIONS = [
     (V3, 35, 53, [35]),
     (V4, 54, 70, [54]),
     (V5, 71, 87, [71]),
+    (V6, 88, 103, [88]),
 ]
 
 # ---------------------------------------------------------------------------
@@ -275,6 +296,14 @@ EVOLUTIONS = (
        _up(76, 83, ULT_WINS), _up(78, 83, ULT_WINS), _up(80, 83, ULT_WINS),
        _up(81, 84, ULT_WINS),
        _up(82, 85, MEGA_WINS), _up(83, 86, MEGA_WINS), _up(84, 87, MEGA_WINS)]
+    # Adventure: the best-kept Salamon becomes Gatomon, the best-kept Gomamon
+    # Ikkakumon, and a neglected one of either ends up a Gekomon.
+    + [_up(88, 89, 0), (89, 90, 0, 2, 0, NB, 0), _up(89, 91, 0)]
+    + _rookie(90, 92, 95, 94, 93, 96)     # Salamon
+    + _rookie(91, 93, 94, 95, 96, 96)     # Gomamon
+    + [_up(92, 97, ULT_WINS), _up(95, 97, ULT_WINS),
+       _up(93, 98, ULT_WINS), _up(94, 99, ULT_WINS), _up(96, 100, ULT_WINS),
+       _up(97, 101, MEGA_WINS), _up(98, 102, MEGA_WINS), _up(99, 103, MEGA_WINS)]
 )
 
 # ---------------------------------------------------------------------------
@@ -453,6 +482,34 @@ MOVES = [
     A('RAIDEN STORM', 'electric', MC_SPEC, 135, 90, ail=AIL_PARA, ach=20),
     A('TWIN BLADE',   'fire',    MC_PHYS, 115),
     A('METEOR SLASH', 'fire',    MC_SPEC, 135, 90),
+    # --- Adventure --------------------------------------------------------
+    # Inserted ABOVE Struggle, which is the one attack no save ever stores (it
+    # is only the out-of-range fallback of learnMove()), so every stored index
+    # below stays where it was.
+    A('PUPPY HOWL',   'light',   MC_SPEC, 45, ail=AIL_SLEEP, ach=10, disp='PUPPY HOWLING'),
+    A('MARCH FISHES', 'water',   MC_PHYS, 50, disp='MARCHING FISHES'),
+    A('LTNG PAW',     'light',   MC_PHYS, 70, eff=EF_PRIORITY, param=1, disp='LIGHTNING PAW'),
+    A('CATS EYE',     'light',   MC_SPEC, 85, ail=AIL_CONFUSE, ach=20, disp="CAT'S EYE"),
+    A('HARPOON TORP', 'water',   MC_PHYS, 90, disp='HARPOON TORPEDO'),
+    A('NEEDLE SPRAY', 'plant',   MC_SPEC, 70),
+    A('LTNG JAB',     'plant',   MC_PHYS, 90, disp='LIGHTNING JAB'),
+    A('THUNDR CLOUD', 'electric', MC_SPEC, 70, ail=AIL_PARA, ach=20, disp='THUNDER CLOUD'),
+    A('MAGICAL GAME', 'dark',    MC_SPEC, 90),
+    A('SYMPHONY CR',  'water',   MC_SPEC, 50, 95, ail=AIL_CONFUSE, ach=30, disp='SYMPHONY CRUSHER'),
+    A('HEAVEN CHARM', 'light',   MC_SPEC, 95, disp="HEAVEN'S CHARM"),
+    A('CELEST ARROW', 'light',   MC_SPEC, 115, 90, disp='CELESTIAL ARROW'),
+    A('HAMMER BOOM',  'water',   MC_PHYS, 95, disp='HAMMER BOOMERANG'),
+    A('VULCAN HAMR',  'earth',   MC_PHYS, 115, 90, disp="VULCAN'S HAMMER"),
+    A('FLOWER WRTH',  'plant',   MC_SPEC, 95, ail=AIL_SLEEP, ach=10, disp='FLOWER WREATH'),
+    A('FLOWER CANON', 'plant',   MC_SPEC, 115, 90, disp='FLOWER CANNON'),
+    A('TOAD SONG',    'water',   MC_SPEC, 80, ail=AIL_SLEEP, ach=20),
+    A('MUSICAL FIST', 'neutral', MC_PHYS, 110, 90),
+    A('FIRE TORNADO', 'fire',    MC_SPEC, 115),
+    A('HOLY FLAME',   'light',   MC_SPEC, 135, 90),
+    A('ARCTIC BLIZZ', 'water',   MC_SPEC, 115, ail=AIL_FREEZE, ach=10, disp='ARCTIC BLIZZARD'),
+    A('MJOLLNIR',     'electric', MC_PHYS, 135, 90, disp='MJOLLNIR THUNDER'),
+    A('THORN WHIP',   'plant',   MC_PHYS, 115),
+    A('FORBIDN TEMP', 'dark',    MC_SPEC, 135, 90, ail=AIL_CONFUSE, ach=20, disp='FORBIDDEN TEMPTATION'),
     # --- fallback, never learned: used when a slot list comes back empty ------
     A('STRUGGLE',     'neutral', MC_PHYS, 50, 0, EF_RECOIL, 4),
 ]
@@ -506,6 +563,8 @@ AREAS = {
          'ANCIENT SEA', 'SNOW VALLEY', 'TOY BOX', 'EGG TEMPLE'],
     V5: ['SEWER', 'JUNK YARD', 'DINO GORGE', 'SWAMP OF FLIES',
          'DEVIL PEAK', 'TRIPLE CAVE', 'METAL CITY', 'MACHINE CORE'],
+    V6: ['FILE ISLAND', 'GEKO CASTLE', 'DIGI SEA', 'SERVER CONT',
+         'HIGHTON VIEW', 'DARK OCEAN', 'MYOTIS CASTLE', 'GENNAI HOUSE'],
 }
 
 

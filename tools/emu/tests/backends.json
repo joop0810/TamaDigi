@@ -1,5 +1,6 @@
 {
   "native": [
+    "adventure_test",
     "ai_test",
     "battle_test",
     "clock_test",

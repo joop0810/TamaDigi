@@ -71,6 +71,38 @@ int main(){
     ck(twins == 0, "and no two neighbours draw the same pixels");
   }
 
+  // A sheet with only its two idle frames (the Adventure partners) still moves
+  // in every action: pack_sprites.py derives the rest. Without that, every
+  // action fell back to idle 1, and a Digimon that eats or cheers without
+  // moving looks frozen. Checked on every such Digimon, by its pixels.
+  {
+    int twoFrame = 0, frozen = 0;
+    for (int16_t d = 1; d <= DEX_COUNT; d++) {
+      PmdMon m;
+      if (!m.load(d, false)) continue;
+      const PmdAct &idle = m.acts[PMD_IDLE];
+      const PmdAct &eat = m.acts[PMD_EAT];
+      // a V-Pet sheet has a separate eating frame; a two-frame one starts its
+      // eat on idle 1 itself
+      bool derived = eat.frames >= 2 && !memcmp(eat.data, idle.data, idle.w * idle.h);
+      if (derived) {
+        twoFrame++;
+        for (int a : {PMD_EAT, PMD_POSE}) {
+          const PmdAct &x = m.acts[a];
+          size_t fs = (size_t)x.w * x.h;
+          bool moves = false;
+          for (int f = 1; f < x.frames; f++)
+            if (memcmp(x.data, x.data + f * fs, fs)) moves = true;
+          if (!moves) { frozen++; printf("      %s does not move in action %d\n", DEX_TBL[d].name, a); }
+        }
+      }
+      m.unload();
+    }
+    printf("      %d Digimon drawn from two-frame sheets\n", twoFrame);
+    ck(twoFrame > 0, "the two-frame sheets are in the pack");
+    ck(frozen == 0, "and each of them still moves when it eats and when it cheers");
+  }
+
   // and nonsense is refused rather than opening some other creature's file
   {
     PmdMon m;
